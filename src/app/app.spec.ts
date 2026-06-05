@@ -26,4 +26,16 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('[data-testid="login-title"]')).toBeTruthy();
   });
+
+  it('should toggle SSO off and render Enter Application button', async () => {
+    localStorage.setItem('sso_login_enabled', 'false');
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('[data-testid="login-bypass-btn"]')).toBeTruthy();
+    localStorage.removeItem('sso_login_enabled');
+  });
 });

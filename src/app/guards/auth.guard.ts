@@ -13,6 +13,9 @@ export class AuthGuard implements CanActivate {
   ) { }
 
   async canActivate(route: ActivatedRouteSnapshot): Promise<boolean | UrlTree> {
+    if (!this.authService.ssoEnabled) {
+      return true;
+    }
 
     // ✅ Step 1: Authentication check
     if (!this.authService.isLoggedIn) {

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TvService } from '../../services/tv.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-tv-setup',
@@ -21,7 +22,17 @@ export class TvSetupComponent {
   constructor(
     private readonly tvs: TvService,
     private readonly router: Router,
+    private readonly authService: AuthService,
   ) { }
+
+  get isSsoEnabled(): boolean {
+    return this.authService.ssoEnabled;
+  }
+
+  protected toggleSso(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.authService.setSsoEnabled(input.checked);
+  }
 
   protected onStart(): void {
     const tvNo = this.tvNo ?? NaN;

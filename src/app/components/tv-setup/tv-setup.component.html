@@ -3,23 +3,32 @@
     <div>
       <h1 class="gs-dash-title">TV Setup</h1>
     </div>
-    <a
-      class="gs-icon-link"
-      routerLink="/dashboard"
-      aria-label="Back to dashboard"
-      title="Back to dashboard"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="m15 6-6 6 6 6M9 12h10"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    </a>
+    <div class="gs-dash-actions">
+      <div class="sso-toggle-container">
+        <span class="sso-toggle-label">SSO</span>
+        <label class="sso-switch">
+          <input type="checkbox" [checked]="isSsoEnabled" (change)="toggleSso($event)" data-testid="tv-setup-sso-toggle">
+          <span class="sso-slider"></span>
+        </label>
+      </div>
+      <a
+        class="gs-icon-link"
+        routerLink="/dashboard"
+        aria-label="Back to dashboard"
+        title="Back to dashboard"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="m15 6-6 6 6 6M9 12h10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
   </header>
 
   <section class="gs-dash-card gs-form-card" aria-label="TV setup form">
